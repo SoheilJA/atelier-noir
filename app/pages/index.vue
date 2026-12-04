@@ -7,7 +7,7 @@ useSeoMeta({
 </script>
 
 <template>
-  <main id="main">
+  <div id="main">
     <section class="s-black sec">
       <div class="wrap">
         <p class="lbl"><b>01</b> — Studio</p>
@@ -25,5 +25,5 @@ useSeoMeta({
         <a class="btn btn-solid" href="#main">Back to top</a>
       </div>
     </section>
-  </main>
+  </div>
 </template>

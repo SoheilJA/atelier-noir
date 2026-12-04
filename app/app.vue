@@ -2,6 +2,8 @@
   <div>
     <a class="skip-link" href="#main">Skip to content</a>
     <NuxtRouteAnnouncer />
-    <NuxtPage />
+    <NuxtLayout>
+      <NuxtPage />
+    </NuxtLayout>
   </div>
 </template>
