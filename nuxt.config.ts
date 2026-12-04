@@ -1,5 +1,43 @@
-// https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  compatibilityDate: '2025-07-15',
-  devtools: { enabled: true }
-})
+  compatibilityDate: "2025-07-15",
+  devtools: { enabled: true },
+
+  modules: ["@nuxt/fonts"],
+
+  css: ["~/assets/css/tokens.css", "~/assets/css/base.css"],
+
+  app: {
+    head: {
+      htmlAttrs: { lang: "en" },
+      meta: [{ name: "theme-color", content: "#10100F" }],
+    },
+  },
+
+  fonts: {
+    families: [
+      {
+        name: "Instrument Serif",
+        provider: "npm",
+        weights: [400],
+        styles: ["normal", "italic"],
+        subsets: ["latin", "latin-ext"],
+        preload: { subsets: ["latin"], styles: ["normal"] },
+      },
+      {
+        name: "Manrope Variable",
+        provider: "npm",
+        weights: ["200 800"],
+        styles: ["normal"],
+        subsets: ["latin", "latin-ext"],
+        preload: { subsets: ["latin"] },
+      },
+      {
+        name: "IBM Plex Mono",
+        provider: "npm",
+        weights: [400, 500],
+        styles: ["normal"],
+        subsets: ["latin", "latin-ext"],
+      },
+    ],
+  },
+});

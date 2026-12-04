@@ -1,0 +1,48 @@
+:root {
+  --ink: #171715;
+  --black: #10100f;
+  --ivory: #e9e5dc;
+  --stone: #b9b3a8;
+  --copper: #a66b4b; /* فقط تزئینی: خط و آیکون */
+  --olive: #34352f;
+
+  /* رنگ‌های متن با کنتراست کافی (روی زمینه تیره) */
+  --muted: #8f8c84;
+  --accent: #c0825f;
+  --body: var(--stone);
+  --line: rgb(233 229 220 / 0.14);
+
+  /* پیشوند font- لازم است تا Nuxt Fonts آن‌ها را شناسایی کند */
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Manrope Variable", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  --sec: clamp(88px, 11vw, 150px);
+  --gut: clamp(20px, 4.2vw, 60px);
+  --ease: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.s-black {
+  background: var(--black);
+  color: var(--ivory);
+}
+.s-dark {
+  background: var(--ink);
+  color: var(--ivory);
+}
+
+.s-olive {
+  background: var(--olive);
+  color: var(--ivory);
+  --muted: var(--stone);
+  --accent: #cf9573;
+}
+
+.s-ivory {
+  background: var(--ivory);
+  color: var(--ink);
+  --muted: #5f5c55;
+  --accent: #85523a;
+  --body: #4c4a44;
+  --line: rgb(23 23 21 / 0.18);
+}

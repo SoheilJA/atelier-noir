@@ -1,0 +1,164 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--black);
+  color: var(--ivory);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+ul[class] {
+  list-style: none;
+}
+::selection {
+  background: var(--copper);
+  color: var(--black);
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* layout */
+.wrap {
+  max-width: 1480px;
+  margin-inline: auto;
+  padding-inline: var(--gut);
+}
+.sec {
+  padding-block: var(--sec);
+}
+
+/* typography */
+.dsp {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+.lbl {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.lbl b {
+  color: var(--accent);
+  font-weight: 500;
+}
+.h-sec {
+  font-size: clamp(2.4rem, 5.4vw, 5rem);
+}
+.h-page {
+  font-size: clamp(2.9rem, 7.4vw, 7.2rem);
+}
+.h-hero {
+  font-size: clamp(3rem, 8.4vw, 8.2rem);
+}
+.lead {
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  font-weight: 300;
+  max-width: 56ch;
+}
+.body-txt {
+  color: var(--body);
+  font-weight: 300;
+  max-width: 62ch;
+}
+
+/* buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1.05rem 1.9rem;
+  border: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition:
+    background-color 0.45s,
+    color 0.45s,
+    border-color 0.45s;
+}
+.btn-solid {
+  background: var(--ivory);
+  border-color: var(--ivory);
+  color: var(--ink);
+}
+.s-ivory .btn-solid {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--ivory);
+}
+.btn-solid:hover,
+.s-ivory .btn-solid:hover {
+  background: #c0825f;
+  border-color: #c0825f;
+  color: var(--black);
+}
+.btn-ghost:hover {
+  background: var(--ivory);
+  border-color: var(--ivory);
+  color: var(--ink);
+}
+.s-ivory .btn-ghost {
+  border-color: rgb(23 23 21 / 0.4);
+}
+.s-ivory .btn-ghost:hover {
+  background: var(--ink);
+  color: var(--ivory);
+}
+
+/* accessibility */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 300;
+  padding: 0.75rem 1rem;
+  background: var(--ivory);
+  color: var(--ink);
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
