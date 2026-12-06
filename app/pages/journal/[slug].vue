@@ -1,0 +1,143 @@
+<script setup lang="ts">
+const route = useRoute();
+const article = articles.find((a) => a.slug === route.params.slug)!;
+
+if (!article) {
+  throw createError({
+    statusCode: 404,
+    statusMessage: "Article not found",
+    fatal: true,
+  });
+}
+
+const related = articles
+  .filter((a) => a.slug !== article.slug)
+  .sort(
+    (a, b) =>
+      Number(b.categorySlug === article.categorySlug) -
+      Number(a.categorySlug === article.categorySlug),
+  )
+  .slice(0, 2);
+
+const copied = ref(false);
+async function copyLink() {
+  await navigator.clipboard.writeText(window.location.href);
+  copied.value = true;
+}
+
+useSeoMeta({
+  title: `${article.title} — Journal — ATELIER NOIR`,
+  description: article.excerpt,
+  ogType: "article",
+});
+</script>
+
+<template>
+  <div>
+    <PageHero :image="article.image">
+      <nav class="crumbs lbl" aria-label="Breadcrumb">
+        <NuxtLink to="/">Home</NuxtLink> /
+        <NuxtLink to="/journal">Journal</NuxtLink> /
+        <NuxtLink :to="`/journal/category/${article.categorySlug}`">{{
+          article.category
+        }}</NuxtLink>
+      </nav>
+      <h1 class="dsp h-page">{{ article.title }}</h1>
+    </PageHero>
+
+    <section class="sec s-ivory">
+      <article class="wrap body">
+        <p class="lead">{{ article.excerpt }}</p>
+        <p class="lbl by">
+          {{ article.author }}, {{ article.role }} ·
+          <time :datetime="article.date">{{ formatDate(article.date) }}</time> ·
+          {{ article.minutes }} min read
+        </p>
+
+        <template v-for="(block, i) in article.body" :key="i">
+          <h2 v-if="block.type === 'h2'" class="dsp">{{ block.text }}</h2>
+          <blockquote v-else-if="block.type === 'quote'" class="dsp">
+            “{{ block.text }}”
+          </blockquote>
+          <figure v-else-if="block.type === 'image'">
+            <div class="ph">
+              <AppImage
+                :name="block.image"
+                :alt="block.caption"
+                sizes="(max-width: 760px) 100vw, 700px"
+              />
+            </div>
+            <figcaption class="lbl">{{ block.caption }}</figcaption>
+          </figure>
+          <p v-else class="para">{{ block.text }}</p>
+        </template>
+
+        <button type="button" class="tlk" @click="copyLink">
+          {{ copied ? "Link Copied" : "Copy Link" }}
+        </button>
+      </article>
+    </section>
+
+    <section class="sec s-dark">
+      <div class="wrap">
+        <SectionHead
+          number="✳"
+          label="Continue Reading"
+          to="/journal"
+          link-text="All Articles"
+          >Related <em>articles.</em></SectionHead
+        >
+        <ArticleGrid :items="related" />
+      </div>
+    </section>
+
+    <CtaBand />
+  </div>
+</template>
+
+<style scoped>
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-bottom: 1.6rem;
+}
+h1 {
+  max-width: 18ch;
+}
+.body {
+  max-width: calc(700px + 2 * var(--gut));
+}
+.by {
+  margin-block: 1.5rem 3rem;
+}
+.para {
+  margin-bottom: 1.9rem;
+  font-size: 1.08rem;
+  font-weight: 300;
+  line-height: 1.85;
+  color: var(--body);
+}
+h2 {
+  margin-block: 3rem 1.3rem;
+  font-size: clamp(1.7rem, 2.6vw, 2.3rem);
+}
+blockquote {
+  margin-block: 2.6rem;
+  padding-block: 2.2rem;
+  border-block: 1px solid var(--line);
+  font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+  font-style: italic;
+  line-height: 1.3;
+  text-align: center;
+}
+figure {
+  margin-block: 2.6rem;
+}
+figure .ph {
+  aspect-ratio: 16 / 10;
+}
+figcaption {
+  margin-top: 0.8rem;
+}
+</style>
