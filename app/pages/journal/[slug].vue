@@ -20,9 +20,16 @@ const related = articles
   .slice(0, 2);
 
 const copied = ref(false);
+const copyStatus = ref("");
 async function copyLink() {
-  await navigator.clipboard.writeText(window.location.href);
-  copied.value = true;
+  try {
+    await navigator.clipboard.writeText(window.location.href);
+    copied.value = true;
+    copyStatus.value = "Link copied.";
+  } catch {
+    copied.value = false;
+    copyStatus.value = "Unable to copy. Please use the address in your browser.";
+  }
 }
 
 useSeoMeta({
@@ -75,6 +82,7 @@ useSeoMeta({
         <button type="button" class="tlk" @click="copyLink">
           {{ copied ? "Link Copied" : "Copy Link" }}
         </button>
+        <p class="lbl" role="status">{{ copyStatus }}</p>
       </article>
     </section>
 

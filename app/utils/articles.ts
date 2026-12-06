@@ -101,7 +101,7 @@ export const articles: Article[] = [
         type: "image",
         image: "journal-silence-1",
         caption:
-          "The tea room at the Quiet Hotel, Kyoto. Four objects, nothing undecided.",
+          "A single chair in a large brick-walled hall with exposed timber beams.",
       },
       {
         type: "p",
@@ -154,7 +154,7 @@ export const articles: Article[] = [
         type: "image",
         image: "journal-materiality-1",
         caption:
-          "Sample wall in the Copenhagen studio — every material shown new and aged, side by side.",
+          "Close-up of an irregular stone wall with varied surface textures.",
       },
       {
         type: "h2",
@@ -207,7 +207,7 @@ export const articles: Article[] = [
         type: "image",
         image: "journal-light-1",
         caption:
-          "Light study model, Obsidian House — clerestory geometry tested across a full year of sun paths.",
+          "Daylight through windows with wooden frames and sheer white curtains.",
       },
       {
         type: "h2",
@@ -260,7 +260,7 @@ export const articles: Article[] = [
         type: "image",
         image: "journal-adapt-1",
         caption:
-          "Residence 08 — the shadow gap where two centuries meet without touching.",
+          "White terraced houses with exterior steps and garage doors along a cobbled lane.",
       },
       {
         type: "p",
@@ -301,7 +301,7 @@ export const articles: Article[] = [
         type: "image",
         image: "journal-stone-1",
         caption:
-          "Mares limestone coursing, Casa Solenne — cut, stacked and left alone.",
+          "Stone columns and arches beside a tiled walkway and garden.",
       },
       {
         type: "p",
@@ -338,7 +338,7 @@ export const articles: Article[] = [
         type: "image",
         image: "journal-proportion-1",
         caption:
-          "Proportion studies, drawn at 1:50 — the studio's standing file of room ratios.",
+          "Stepped concrete walls patterned with rows of square openings.",
       },
       {
         type: "p",
@@ -379,7 +379,7 @@ export const articles: Article[] = [
         type: "image",
         image: "journal-hospitality-1",
         caption:
-          "Arrival sequence, the Quiet Hotel — stone path, low door, tea in silence.",
+          "Timber-lined stairway with metal handrails and tall windows.",
       },
       {
         type: "p",
@@ -416,7 +416,7 @@ export const articles: Article[] = [
         type: "image",
         image: "journal-studio-2",
         caption:
-          "The model hall at Kobberkajen — live projects at 1:50, left standing for months.",
+          "Logs and flowers arranged against a dark stone wall.",
       },
       {
         type: "p",

@@ -32,6 +32,7 @@ defineProps<{ image: string; alt?: string }>();
   z-index: 1;
   width: 100%;
   padding-bottom: clamp(2.4rem, 5vh, 4rem);
-  --muted: var(--stone);
+  --muted: var(--ivory);
+  --accent: var(--ivory);
 }
 </style>

@@ -1,6 +1,16 @@
 export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
   devtools: { enabled: true },
+  vite: { dev: { sourcemap: {} } },
+
+  hooks: {
+    "vite:extendConfig"(config) {
+      // Nuxt 4.7 still supplies Vite's deprecated CSS sourcemap option.
+      if (config.css?.devSourcemap === undefined) return;
+      config.dev!.sourcemap = { css: config.css.devSourcemap };
+      delete config.css.devSourcemap;
+    },
+  },
 
   modules: ["@nuxt/fonts"],
 

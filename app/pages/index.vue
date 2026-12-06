@@ -57,7 +57,7 @@ useSeoMeta({
         <div class="ph main-img">
           <AppImage
             name="intro"
-            alt="Top-lit concrete interior"
+            alt="Looking up through a concrete atrium toward the sky"
             sizes="(max-width: 820px) 80vw, 40vw"
           />
         </div>
@@ -65,12 +65,12 @@ useSeoMeta({
           <div class="ph">
             <AppImage
               name="intro-detail"
-              alt="Material samples in the studio"
+              alt="Logs and flowers arranged against a dark stone wall"
               sizes="(max-width: 560px) 100vw, 30vw"
             />
           </div>
           <figcaption class="lbl">
-            <b>Fig. 01</b> — Material samples, Copenhagen studio
+            <b>Fig. 01</b> — Logs and flowers against a stone wall
           </figcaption>
         </figure>
       </div>
@@ -138,7 +138,7 @@ useSeoMeta({
   content: "";
   position: absolute;
   inset: 0;
-  background: rgb(16 16 15 / 0.55);
+  background: rgb(16 16 15 / 0.62);
 }
 .content {
   position: relative;

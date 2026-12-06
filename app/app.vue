@@ -14,7 +14,6 @@ useHead({
   <div>
     <AppPreloader />
     <NuxtLoadingIndicator color="#c0825f" :height="2" :throttle="200" />
-    <a class="skip-link" href="#main">Skip to content</a>
     <NuxtRouteAnnouncer />
     <NuxtLayout>
       <NuxtPage />

@@ -14,9 +14,11 @@ const form = reactive<InquiryInput>({
 const errors = ref<FieldErrors<InquiryInput>>({});
 const status = ref<"idle" | "sending" | "sent" | "error">("idle");
 const reference = ref("");
+const success = useTemplateRef("success");
+const nameInput = useTemplateRef("nameInput");
 
 const aria = (key: keyof InquiryInput, id: string) => ({
-  "aria-invalid": errors.value[key] ? "true" : undefined,
+  "aria-invalid": errors.value[key] ? true : undefined,
   "aria-describedby": errors.value[key] ? `${id}-error` : undefined,
 });
 
@@ -35,12 +37,14 @@ async function submit() {
     });
     reference.value = res.ref;
     status.value = "sent";
+    await nextTick();
+    success.value?.focus();
   } catch {
     status.value = "error";
   }
 }
 
-function reset() {
+async function reset() {
   Object.assign(form, {
     name: "",
     email: "",
@@ -55,12 +59,14 @@ function reset() {
   });
   errors.value = {};
   status.value = "idle";
+  await nextTick();
+  nameInput.value?.focus();
 }
 </script>
 
 <template>
   <div>
-    <div v-if="status === 'sent'" class="success" role="status" tabindex="-1">
+    <div v-if="status === 'sent'" ref="success" class="success" role="status" tabindex="-1">
       <p class="ref">REF — {{ reference }}</p>
       <h3 class="dsp">Thank you. Your inquiry has been received.</h3>
       <p class="body-txt">
@@ -76,9 +82,11 @@ function reset() {
       <FormField id="f-name" label="Full Name *" :error="errors.name">
         <input
           id="f-name"
+          ref="nameInput"
           v-model="form.name"
           type="text"
           autocomplete="name"
+          required
           v-bind="aria('name', 'f-name')"
         />
       </FormField>
@@ -88,6 +96,7 @@ function reset() {
           v-model="form.email"
           type="email"
           autocomplete="email"
+          required
           v-bind="aria('email', 'f-email')"
         />
       </FormField>
@@ -107,7 +116,7 @@ function reset() {
         />
       </FormField>
       <FormField id="f-type" label="Project Type *" :error="errors.type">
-        <select id="f-type" v-model="form.type" v-bind="aria('type', 'f-type')">
+        <select id="f-type" v-model="form.type" required v-bind="aria('type', 'f-type')">
           <option value="">Select…</option>
           <option v-for="o in projectTypes" :key="o" :value="o">{{ o }}</option>
         </select>
@@ -122,6 +131,7 @@ function reset() {
           v-model="form.location"
           type="text"
           placeholder="City, Country"
+          required
           v-bind="aria('location', 'f-location')"
         />
       </FormField>
@@ -160,6 +170,7 @@ function reset() {
           id="f-message"
           v-model="form.message"
           rows="5"
+          required
           placeholder="Tell us about the space, the site, the ambition…"
           v-bind="aria('message', 'f-message')"
         />
@@ -181,6 +192,7 @@ function reset() {
           <input
             v-model="form.consent"
             type="checkbox"
+            required
             v-bind="aria('consent', 'f-consent')"
             id="f-consent"
           />
@@ -230,12 +242,15 @@ textarea {
   border: 0;
   border-bottom: 1px solid var(--line);
   border-radius: 0;
-  background: transparent;
+  background-color: transparent;
   color: inherit;
   font: inherit;
   font-weight: 300;
 }
-select { cursor: pointer; }
+select {
+  padding-right: 1.4rem;
+  cursor: pointer;
+}
 textarea {
   min-height: 120px;
   resize: vertical;
@@ -243,7 +258,6 @@ textarea {
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: none;
   border-color: var(--accent);
 }
 [aria-invalid="true"] {

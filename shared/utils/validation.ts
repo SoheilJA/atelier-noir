@@ -50,16 +50,18 @@ export function validateInquiry(
   const location = input.location?.trim() ?? "";
   const message = input.message?.trim() ?? "";
 
-  if (name.length < 2 || name.length > 100)
-    errors.name = "Please enter your full name.";
+  if (name.length < 2) errors.name = "Please enter your full name.";
+  else if (name.length > 100)
+    errors.name = "Please use 100 characters or fewer for your name.";
   if (!isEmail(input.email?.trim() ?? ""))
     errors.email = "Please enter a valid email address.";
   if ((input.company?.length ?? 0) > 150)
     errors.company = "Please keep this under 150 characters.";
   if (!inList(projectTypes, input.type ?? ""))
     errors.type = "Please select a project type.";
-  if (location.length < 2 || location.length > 120)
-    errors.location = "Please tell us where the project is.";
+  if (location.length < 2) errors.location = "Please tell us where the project is.";
+  else if (location.length > 120)
+    errors.location = "Please use 120 characters or fewer for the location.";
   if (input.budget && !inList(budgets, input.budget))
     errors.budget = "Please select one of the options.";
   if (input.timeline && !inList(timelines, input.timeline))

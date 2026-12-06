@@ -89,11 +89,11 @@ useSeoMeta({
             <div class="ph wide">
               <AppImage
                 name="practice-1"
-                alt="Material sample wall in the studio"
+                alt="Wall panels in brick, timber, tile and metal"
                 sizes="(max-width: 820px) 100vw, 55vw"
               />
             </div>
-            <figcaption class="lbl">Friday review, 16.00, everybody</figcaption>
+            <figcaption class="lbl">Wall panels in brick, timber, tile and metal</figcaption>
           </figure>
           <ul class="perks">
             <li v-for="p in perks" :key="p">{{ p }}</li>

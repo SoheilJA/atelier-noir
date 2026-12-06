@@ -43,16 +43,16 @@ const practice = [
   {
     image: "practice-1",
     caption:
-      "Material sample wall — every material stored twice, new and aged.",
+      "Wall panels in brick, timber, tile and metal.",
   },
   {
     image: "practice-2",
-    caption: "Sketch studies for the Monolith Gallery, ink on tracing paper.",
+    caption: "Architectural plan drawings on a wooden table.",
   },
-  { image: "practice-3", caption: "1:50 section model, Casa Solenne." },
+  { image: "practice-3", caption: "Cutaway interior model with stairs and furniture." },
   {
     image: "practice-4",
-    caption: "Construction review — board-formed concrete at the Berlin site.",
+    caption: "Construction site with scaffolding, formwork and a tower crane.",
   },
 ];
 const facts = [
@@ -115,11 +115,11 @@ useSeoMeta({
             <div class="ph wide">
               <AppImage
                 name="studio-story"
-                alt="The studio’s model hall in Copenhagen"
+                alt="Concrete walkways and walls around open courtyards"
                 sizes="(max-width: 820px) 100vw, 55vw"
               />
             </div>
-            <figcaption class="lbl">The model hall, Copenhagen</figcaption>
+            <figcaption class="lbl">Concrete walkways and open courtyards</figcaption>
           </figure>
         </div>
       </div>

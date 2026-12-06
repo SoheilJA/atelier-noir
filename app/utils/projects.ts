@@ -69,17 +69,17 @@ export const projects: Project[] = [
       {
         image: "project-obsidian-1",
         caption:
-          "The west façade at dusk, where the basalt skin absorbs the last direct light.",
+          "A-frame cabin with a glazed front and timber deck among tall trees.",
       },
       {
         image: "project-obsidian-2",
         caption:
-          "The living hall, lit from a single clerestory above the seating alcove.",
+          "A-frame cabin with a glazed front and timber deck among tall trees.",
       },
       {
         image: "project-obsidian-3",
         caption:
-          "Shadow-gap junction between the cast concrete ceiling and smoked oak wall.",
+          "A-frame cabin with a glazed front and timber deck among tall trees.",
       },
     ],
     related: ["casa-solenne", "residence-08"],
@@ -129,17 +129,17 @@ export const projects: Project[] = [
       {
         image: "project-solenne-1",
         caption:
-          "The south courtyard at midday, shaded by a single carob tree.",
+          "Covered stone colonnade with tiled paving, arched openings and garden views.",
       },
       {
         image: "project-solenne-2",
         caption:
-          "Deep window reveal in the limestone wall, study alcove beyond.",
+          "Covered stone colonnade with tiled paving, arched openings and garden views.",
       },
       {
         image: "project-solenne-3",
         caption:
-          "Hand-polished lime plaster in the main bedroom, catching evening light.",
+          "Covered stone colonnade with tiled paving, arched openings and garden views.",
       },
     ],
     related: ["obsidian-house", "coastal-retreat"],
@@ -188,15 +188,15 @@ export const projects: Project[] = [
     gallery: [
       {
         image: "project-quiet-1",
-        caption: "The arrival path, granite setts wet from evening rain.",
+        caption: "Timber-lined stairway with metal handrails and tall windows.",
       },
       {
         image: "project-quiet-2",
-        caption: "Corridor at 10 pm — washi-lined insets at candle height.",
+        caption: "Timber-lined stairway with metal handrails and tall windows.",
       },
       {
         image: "project-quiet-3",
-        caption: "Guest room seven, cedar screen opening to the moss garden.",
+        caption: "Timber-lined stairway with metal handrails and tall windows.",
       },
     ],
     related: ["monolith-gallery", "coastal-retreat"],
@@ -245,15 +245,15 @@ export const projects: Project[] = [
     gallery: [
       {
         image: "project-monolith-1",
-        caption: "South elevation — board-formed concrete, 2.4 m module.",
+        caption: "Stepped concrete exterior with rows of square openings beside a lawn.",
       },
       {
         image: "project-monolith-2",
-        caption: "The main hall, lit by the northern diagonal shaft.",
+        caption: "Stepped concrete exterior with rows of square openings beside a lawn.",
       },
       {
         image: "project-monolith-3",
-        caption: "Etched glazed stair connecting archive, retail and halls.",
+        caption: "Stepped concrete exterior with rows of square openings beside a lawn.",
       },
     ],
     related: ["quiet-hotel", "residence-08"],
@@ -303,17 +303,17 @@ export const projects: Project[] = [
       {
         image: "project-residence-1",
         caption:
-          "The principal drawing room, original cornice above the oak lining.",
+          "White terraced houses with exterior steps and garage doors along a cobbled lane.",
       },
       {
         image: "project-residence-2",
         caption:
-          "Unlacquered brass kitchen pull, already beginning its patina.",
+          "White terraced houses with exterior steps and garage doors along a cobbled lane.",
       },
       {
         image: "project-residence-3",
         caption:
-          "The excavated dining room, Nero Marquina under a linear skylight.",
+          "White terraced houses with exterior steps and garage doors along a cobbled lane.",
       },
     ],
     related: ["obsidian-house", "monolith-gallery"],
@@ -363,16 +363,16 @@ export const projects: Project[] = [
       {
         image: "project-coastal-1",
         caption:
-          "The seaward elevation after winter — lime wash streaked by rain.",
+          "Blue house raised above a wooded shoreline, viewed from the water.",
       },
       {
         image: "project-coastal-2",
-        caption: "The covered outdoor room, wind passing north to south.",
+        caption: "Blue house raised above a wooded shoreline, viewed from the water.",
       },
       {
         image: "project-coastal-3",
         caption:
-          "Lioz limestone paving, darkened where the storm rain reaches.",
+          "Blue house raised above a wooded shoreline, viewed from the water.",
       },
     ],
     related: ["casa-solenne", "quiet-hotel"],

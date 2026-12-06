@@ -54,6 +54,7 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScroll));
   align-items: center;
   justify-content: space-between;
   padding: 24px var(--gut);
+  background: rgb(16 16 15 / 0.8);
   border-bottom: 1px solid transparent;
   transition:
     padding 0.5s,
