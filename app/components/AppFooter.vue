@@ -65,7 +65,7 @@ function toTop() {
       </div>
     </div>
 
-    <p class="word" aria-hidden="true">ATELIER NOIR</p>
+    <p class="word" data-reveal="letters" aria-hidden="true">ATELIER NOIR</p>
   </footer>
 </template>
 
@@ -134,7 +134,8 @@ function toTop() {
   gap: 1.6rem;
 }
 .word {
-  padding-block: 1.5rem 2rem;
+  margin-block: 1.5rem 2rem;
+  overflow: hidden;
   font-size: min(9.4vw, 10rem);
   font-weight: 700;
   letter-spacing: 0.03em;

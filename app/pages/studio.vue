@@ -175,8 +175,7 @@ useSeoMeta({
         <dl class="facts">
           <div v-for="[value, label] in facts" :key="label">
             <dt class="lbl">{{ label }}</dt>
-            <dd class="dsp">{{ value }}</dd>
-          </div>
+<dd class="dsp" :data-count="value">{{ value }}</dd>          </div>
         </dl>
       </div>
     </section>

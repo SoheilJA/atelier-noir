@@ -14,7 +14,9 @@ const facts = [
       <dl class="facts">
         <div v-for="f in facts" :key="f.label" class="fact">
           <dt class="lbl">{{ f.label }}</dt>
-          <dd class="dsp">{{ String(f.value).padStart(2, "0") }}</dd>
+          <dd class="dsp" :data-count="f.value">
+            {{ String(f.value).padStart(2, "0") }}
+          </dd>
         </div>
       </dl>
     </div>

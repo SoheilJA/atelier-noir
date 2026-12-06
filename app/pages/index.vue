@@ -9,7 +9,7 @@ useSeoMeta({
 <template>
   <div>
     <section class="hero s-black">
-      <div class="ph bg">
+      <div class="ph bg" data-parallax>
         <AppImage name="hero" alt="" priority />
       </div>
       <div class="wrap content">
@@ -133,10 +133,7 @@ useSeoMeta({
   min-height: 100svh;
   overflow: hidden;
 }
-.bg {
-  position: absolute;
-  inset: 0;
-}
+.bg { position: absolute; inset: -14% 0 0 0; will-change: transform; }
 .bg::after {
   content: "";
   position: absolute;

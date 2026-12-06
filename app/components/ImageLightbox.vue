@@ -22,6 +22,7 @@ defineExpose({ open });
 
 <template>
   <dialog
+    data-lenis-prevent
     ref="dialog"
     class="lightbox"
     aria-label="Image viewer"

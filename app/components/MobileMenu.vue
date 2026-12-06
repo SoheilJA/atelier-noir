@@ -17,7 +17,7 @@ defineExpose({ open });
 </script>
 
 <template>
-  <dialog ref="dialog" class="menu" aria-label="Menu">
+  <dialog ref="dialog" class="menu" aria-label="Menu" data-lenis-prevent >
     <div class="top">
       <span class="brand">ATELIER <span>NOIR</span></span>
       <button type="button" class="tlk" @click="close">Close</button>

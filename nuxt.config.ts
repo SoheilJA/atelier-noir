@@ -4,9 +4,14 @@ export default defineNuxtConfig({
 
   modules: ["@nuxt/fonts"],
 
-  css: ["~/assets/css/tokens.css", "~/assets/css/base.css"],
+  css: [
+    "lenis/dist/lenis.css",
+    "~/assets/css/tokens.css",
+    "~/assets/css/base.css",
+  ],
 
   app: {
+    pageTransition: { name: "page", mode: "out-in" },
     head: {
       htmlAttrs: { lang: "en" },
       meta: [{ name: "theme-color", content: "#10100F" }],
