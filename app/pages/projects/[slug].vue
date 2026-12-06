@@ -15,6 +15,7 @@ const related = projects.filter((p) => project.related.includes(p.slug));
 const prev = projects[(index - 1 + projects.length) % projects.length]!;
 const next = projects[(index + 1) % projects.length]!;
 const [lead, ...gallery] = project.gallery;
+const lightbox = useTemplateRef("lightbox");
 
 const meta = [
   ["Location", project.location],
@@ -75,13 +76,15 @@ useSeoMeta({
             {{ text }}
           </p>
           <figure v-if="lead">
-            <div class="ph wide">
-              <AppImage
-                :name="lead.image"
-                :alt="lead.caption"
-                sizes="(max-width: 820px) 100vw, 55vw"
-              />
-            </div>
+            <button type="button" class="shot" @click="lightbox?.open(0)">
+              <span class="ph wide"
+                ><AppImage
+                  :name="lead.image"
+                  :alt="lead.caption"
+                  sizes="(max-width: 820px) 100vw, 55vw"
+              /></span>
+              <span class="sr-only">View larger</span>
+            </button>
             <figcaption class="lbl">{{ lead.caption }}</figcaption>
           </figure>
         </div>
@@ -108,14 +111,16 @@ useSeoMeta({
           >In <em>detail.</em></SectionHead
         >
         <div class="gallery">
-          <figure v-for="g in gallery" :key="g.image">
-            <div class="ph wide">
-              <AppImage
-                :name="g.image"
-                :alt="g.caption"
-                sizes="(max-width: 820px) 100vw, 50vw"
-              />
-            </div>
+          <figure v-for="(g, i) in gallery" :key="g.image">
+            <button type="button" class="shot" @click="lightbox?.open(i + 1)">
+              <span class="ph wide"
+                ><AppImage
+                  :name="g.image"
+                  :alt="g.caption"
+                  sizes="(max-width: 820px) 100vw, 50vw"
+              /></span>
+              <span class="sr-only">View larger</span>
+            </button>
             <figcaption class="lbl">{{ g.caption }}</figcaption>
           </figure>
         </div>
@@ -161,6 +166,7 @@ useSeoMeta({
     </section>
 
     <CtaBand />
+    <ImageLightbox ref="lightbox" :images="project.gallery" />
   </div>
 </template>
 
@@ -253,6 +259,17 @@ figcaption {
 .next {
   align-items: flex-end;
   text-align: right;
+}
+.shot {
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+}
+.shot .ph {
+  display: block;
+}
+.shot:hover img {
+  transform: scale(1.04);
 }
 @media (max-width: 820px) {
   .cols,
