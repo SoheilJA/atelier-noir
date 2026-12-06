@@ -53,6 +53,7 @@ useSeoMeta({
         <ArticleGrid :items="rest" />
       </div>
     </section>
+    <NewsletterBand />
   </div>
 </template>
 

@@ -91,6 +91,7 @@ useSeoMeta({
       </div>
     </section>
 
+    <NewsletterBand />
     <CtaBand />
   </div>
 </template>
