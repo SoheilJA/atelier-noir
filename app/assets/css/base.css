@@ -199,3 +199,11 @@ html:has(dialog[open]) {
   filter: grayscale(1) sepia(0.16) contrast(1.06) brightness(0.92);
   transition: transform 1.2s var(--ease);
 }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
