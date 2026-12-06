@@ -88,6 +88,40 @@ useSeoMeta({
         <ProjectGrid :items="projects" />
       </div>
     </section>
+    <HomePhilosophy />
+
+    <section class="sec s-black">
+      <div class="wrap">
+        <SectionHead
+          number="04"
+          label="Expertise"
+          to="/services"
+          link-text="All Services"
+        >
+          Five disciplines, <em>one sensibility.</em>
+        </SectionHead>
+        <ServiceList />
+      </div>
+    </section>
+
+    <HomeStatement />
+
+    <section class="sec s-ivory">
+      <div class="wrap">
+        <SectionHead
+          number="05"
+          label="Journal"
+          to="/journal"
+          link-text="Visit the Journal"
+        >
+          Notes on space, material, <em>and the way we live.</em>
+        </SectionHead>
+        <ArticleGrid :items="articles" />
+      </div>
+    </section>
+
+    <HomeFacts />
+    <CtaBand />
   </div>
 </template>
 
