@@ -235,14 +235,7 @@ textarea {
   font: inherit;
   font-weight: 300;
 }
-select {
-  appearance: none;
-  padding-right: 1.4rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2377756F' fill='none'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 0.3rem center;
-  cursor: pointer;
-}
+select { cursor: pointer; }
 textarea {
   min-height: 120px;
   resize: vertical;
