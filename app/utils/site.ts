@@ -2,6 +2,7 @@ export const site = {
   name: "Atelier Noir",
   legalName: "Atelier Noir ApS",
   email: "hello@ateliernoir.example",
+  careersEmail: "careers@ateliernoir.example",
   street: "Kobberkajen 14",
   city: "1432 Copenhagen K, Denmark",
 };
