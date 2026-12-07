@@ -55,6 +55,16 @@ function toTop() {
 
       <div class="bar">
         <p class="lbl">© {{ year }} {{ site.legalName }}</p>
+        <p class="credit">
+          Digital partner
+          <a
+            href="https://pixoria.ir"
+            target="_blank"
+            rel="noopener"
+            class="tlk"
+            >Pixoria</a
+          >
+        </p>
         <div class="legal">
           <NuxtLink to="/privacy" class="tlk">Privacy</NuxtLink>
           <NuxtLink to="/terms" class="tlk">Terms</NuxtLink>
@@ -132,6 +142,17 @@ function toTop() {
   display: flex;
   flex-wrap: wrap;
   gap: 1.6rem;
+}
+.credit {
+  font-size: 0.8rem;
+  color: var(--stone);
+}
+.credit a {
+  margin-left: 0.3rem;
+  color: inherit;
+}
+.credit a:hover {
+  color: var(--accent);
 }
 .word {
   margin-block: 1.5rem 2rem;

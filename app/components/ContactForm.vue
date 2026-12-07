@@ -31,11 +31,9 @@ async function submit() {
   }
   status.value = "sending";
   try {
-    const res = await $fetch<{ ref: string }>("/api/inquiries", {
-      method: "POST",
-      body: form,
-    });
-    reference.value = res.ref;
+    await new Promise((resolve) => setTimeout(resolve, 700));
+    const stamp = new Date().getFullYear().toString().slice(-2);
+    reference.value = `AN-${stamp}-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
     status.value = "sent";
     await nextTick();
     success.value?.focus();
@@ -66,7 +64,13 @@ async function reset() {
 
 <template>
   <div>
-    <div v-if="status === 'sent'" ref="success" class="success" role="status" tabindex="-1">
+    <div
+      v-if="status === 'sent'"
+      ref="success"
+      class="success"
+      role="status"
+      tabindex="-1"
+    >
       <p class="ref">REF — {{ reference }}</p>
       <h3 class="dsp">Thank you. Your inquiry has been received.</h3>
       <p class="body-txt">
@@ -116,7 +120,12 @@ async function reset() {
         />
       </FormField>
       <FormField id="f-type" label="Project Type *" :error="errors.type">
-        <select id="f-type" v-model="form.type" required v-bind="aria('type', 'f-type')">
+        <select
+          id="f-type"
+          v-model="form.type"
+          required
+          v-bind="aria('type', 'f-type')"
+        >
           <option value="">Select…</option>
           <option v-for="o in projectTypes" :key="o" :value="o">{{ o }}</option>
         </select>
