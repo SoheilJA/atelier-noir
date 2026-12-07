@@ -1,10 +1,11 @@
 <script setup lang="ts">
 const [featured, ...rest] = articles;
 
-useSeoMeta({
-  title: "Journal — ATELIER NOIR",
+useSeo({
+  title: "Journal",
+  path: "/journal",
   description:
-    "Research, arguments and studio notes on space, material and the way we live.",
+    "Read essays, research and studio notes from ATELIER NOIR on architecture, materials, daylight and the thoughtful details that shape the spaces we inhabit.",
 });
 </script>
 
@@ -29,7 +30,7 @@ useSeoMeta({
           <div class="ph">
             <AppImage
               :name="featured.image"
-              alt=""
+              :alt="featured.imageAlt"
               sizes="(max-width: 820px) 100vw, 55vw"
             />
           </div>

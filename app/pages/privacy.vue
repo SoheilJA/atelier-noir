@@ -1,8 +1,9 @@
 <script setup lang="ts">
-useSeoMeta({
-  title: "Privacy Policy — ATELIER NOIR",
+useSeo({
+  title: "Privacy Policy",
+  path: "/privacy",
   description:
-    "How ATELIER NOIR collects, uses and protects personal data submitted through this website.",
+    "Read the ATELIER NOIR privacy policy for information about personal data, cookies and your rights when browsing our architecture website or contacting us.",
 });
 
 const sections = [

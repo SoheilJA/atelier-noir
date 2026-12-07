@@ -4,6 +4,8 @@ export interface ArticleSummary {
   category: string;
   categorySlug: string;
   excerpt: string;
+  seoDescription: string;
+  imageAlt: string;
   date: string;
   minutes: number;
   image: string;
@@ -22,29 +24,34 @@ export interface Article extends ArticleSummary {
 export const categories = [
   {
     slug: "architecture",
+    seoDescription: "Explore architecture essays from ATELIER NOIR on built form, adaptive reuse, silence and the changing relationship between buildings and everyday life.",
     title: "Architecture",
     description:
       "Notes on built form — mass, silence, memory and the life of buildings.",
   },
   {
     slug: "materials",
+    seoDescription: "Read material studies from ATELIER NOIR on stone, timber, plaster and steel, exploring texture, honest construction and the beauty of surfaces that age.",
     title: "Materials",
     description:
       "On stone, timber, plaster and steel — and the honesty of letting them age.",
   },
   {
     slug: "interiors",
+    seoDescription: "Explore interior design essays from ATELIER NOIR on light, texture and hospitality, with considered perspectives on how rooms shape the way we live and rest.",
     title: "Interiors",
     description: "Rooms considered slowly: light, proportion, texture and use.",
   },
   {
     slug: "research",
+    seoDescription: "Read research from ATELIER NOIR in Copenhagen on daylight, spatial proportion and perception, tracing the studies that inform our architectural practice.",
     title: "Research",
     description:
       "Ongoing studies from the studio — daylight, proportion, perception.",
   },
   {
     slug: "studio-notes",
+    seoDescription: "Step inside ATELIER NOIR through studio notes on models, materials, people and weekly reviews, sharing the everyday work behind our Copenhagen practice.",
     title: "Studio Notes",
     description:
       "Dispatches from inside the practice: process, people and the daily work.",
@@ -54,6 +61,8 @@ export const categories = [
 export const articles: Article[] = [
   {
     slug: "architecture-of-silence",
+    seoDescription: "Elias Holm explores how architecture creates perceptual silence through proportion, acoustics, materials and the careful resolution of every spatial detail.",
+    imageAlt: "A single chair in a brick hall beneath exposed timber beams",
     title: "The Architecture of Silence",
     category: "Architecture",
     categorySlug: "architecture",
@@ -115,6 +124,8 @@ export const articles: Article[] = [
   },
   {
     slug: "materiality",
+    seoDescription: "Sofia Laurent reflects on materiality in contemporary architecture, from the ageing of brass and plaster to the way texture shapes our trust in a room.",
+    imageAlt: "Irregular stone masonry with varied colours and surface textures",
     title: "Understanding Materiality in Contemporary Spaces",
     category: "Materials",
     categorySlug: "materials",
@@ -172,6 +183,8 @@ export const articles: Article[] = [
   },
   {
     slug: "natural-light",
+    seoDescription: "Daniel Weber explores natural light in architecture, from sun studies and window depth to the role of shadow in making rooms feel grounded in time and place.",
+    imageAlt: "Daylight entering through timber-framed windows and sheer curtains",
     title: "Designing with Natural Light",
     category: "Research",
     categorySlug: "research",
@@ -229,6 +242,8 @@ export const articles: Article[] = [
   },
   {
     slug: "adaptive-reuse",
+    seoDescription: "Amara Jensen examines adaptive reuse and the future of cities, exploring embodied carbon, heritage buildings and the architectural value of working with time.",
+    imageAlt: "White terraced houses and exterior steps along a cobbled lane",
     title: "Adaptive Reuse and the Future of Cities",
     category: "Architecture",
     categorySlug: "architecture",
@@ -274,6 +289,8 @@ export const articles: Article[] = [
   },
   {
     slug: "natural-stone",
+    seoDescription: "Sofia Laurent considers the return of natural stone in architecture, from load-bearing limestone to the patience, mass and material honesty a quarry demands.",
+    imageAlt: "Stone columns and arches framing a tiled walkway beside a garden",
     title: "The Return of Natural Stone",
     category: "Materials",
     categorySlug: "materials",
@@ -311,6 +328,8 @@ export const articles: Article[] = [
   },
   {
     slug: "spatial-proportion",
+    seoDescription: "Daniel Weber studies spatial proportion and the geometry of comfort, asking how room height, width and scale influence the way architecture feels to the body.",
+    imageAlt: "Stepped concrete walls patterned with rows of square openings",
     title: "A Study of Spatial Proportion",
     category: "Research",
     categorySlug: "research",
@@ -352,6 +371,8 @@ export const articles: Article[] = [
   },
   {
     slug: "slower-hospitality",
+    seoDescription: "Amara Jensen explores slower hospitality design, tracing how light, thresholds, materials and guest journeys create hotels that give people time to rest.",
+    imageAlt: "A timber-lined stairway with metal handrails and tall windows",
     title: "Designing for a Slower Hospitality Experience",
     category: "Interiors",
     categorySlug: "interiors",
@@ -389,6 +410,8 @@ export const articles: Article[] = [
   },
   {
     slug: "inside-the-studio",
+    seoDescription: "Freja Andersen shares life inside the ATELIER NOIR studio in Copenhagen, from cardboard models and material samples to the weekly reviews that shape our work.",
+    imageAlt: "Logs and flowers arranged against a dark stone wall",
     title: "Inside the ATELIER NOIR Studio",
     category: "Studio Notes",
     categorySlug: "studio-notes",

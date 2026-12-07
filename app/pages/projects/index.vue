@@ -14,10 +14,11 @@ const visible = computed(() =>
     : projects.filter((p) => p.tags.includes(active.value)),
 );
 
-useSeoMeta({
-  title: "Work — ATELIER NOIR",
+useSeo({
+  title: "Work",
+  path: "/projects",
   description:
-    "Selected residential, hospitality, cultural and interior projects by ATELIER NOIR, an architecture studio in Copenhagen.",
+    "Explore selected residential, hospitality, cultural and interior projects by ATELIER NOIR, a Copenhagen architecture studio working with light and material.",
 });
 </script>
 

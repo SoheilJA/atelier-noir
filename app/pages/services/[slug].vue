@@ -12,9 +12,11 @@ if (!service) {
 
 const related = projects.filter((p) => service.related.includes(p.slug));
 
-useSeoMeta({
-  title: `${service.title} — ATELIER NOIR`,
-  description: service.short,
+useSeo({
+  title: service.title,
+  path: `/services/${service.slug}`,
+  description: service.seoDescription,
+  breadcrumbs: [{ name: "Expertise", path: "/services" }],
 });
 </script>
 

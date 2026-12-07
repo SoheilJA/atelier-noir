@@ -1,9 +1,35 @@
 <script setup lang="ts">
 const faqs = [...faqGroups[2]!.items, faqGroups[3]!.items[0]!]
 
-useSeoMeta({
-  title: 'Contact — ATELIER NOIR',
-  description: 'Start a project with ATELIER NOIR, an architecture and spatial design studio in Copenhagen.',
+const { url, absoluteUrl } = useSeo({
+  title: 'Contact',
+  path: '/contact',
+  description: 'Start a conversation with ATELIER NOIR in Copenhagen about your architecture, interior or hospitality project, and learn how our design process can help.',
+})
+useJsonLd('contact', {
+  '@context': 'https://schema.org',
+  '@type': ['LocalBusiness', 'ProfessionalService'],
+  '@id': absoluteUrl('/#studio'),
+  name: 'ATELIER NOIR',
+  legalName: site.legalName,
+  description: 'Architecture, interior architecture and spatial design studio in Copenhagen.',
+  url: url.value,
+  email: site.email,
+  image: absoluteUrl('/og/default.jpg'),
+  parentOrganization: { '@id': absoluteUrl('/#organization') },
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.street,
+    addressLocality: 'Copenhagen K',
+    postalCode: '1432',
+    addressCountry: 'DK',
+  },
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+    opens: '09:00',
+    closes: '17:00',
+  },
 })
 </script>
 

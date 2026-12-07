@@ -2,6 +2,7 @@ export interface Service {
   slug: string;
   title: string;
   short: string;
+  seoDescription: string;
   intro: string;
   capabilities: string[];
   process: { title: string; text: string }[];
@@ -13,6 +14,7 @@ export interface Service {
 export const services: Service[] = [
   {
     slug: "architecture",
+    seoDescription: "Architecture by ATELIER NOIR in Copenhagen, from site studies and early concepts to construction, with careful materials and continuous design authorship.",
     title: "Architecture",
     short: "Concept to construction — complete architectural authorship.",
     intro:
@@ -69,6 +71,7 @@ export const services: Service[] = [
   },
   {
     slug: "interior-design",
+    seoDescription: "Interior architecture by ATELIER NOIR in Copenhagen, bringing spatial planning, light, natural materials and bespoke joinery together for everyday life.",
     title: "Interior Architecture",
     short: "Interiors conceived as architecture, not decoration.",
     intro:
@@ -123,6 +126,7 @@ export const services: Service[] = [
   },
   {
     slug: "hospitality",
+    seoDescription: "Hospitality design by ATELIER NOIR, creating considered hotels and restaurants through guest journeys, spatial identity, operational planning and detail.",
     title: "Hospitality Design",
     short: "Hotels and restaurants designed as experiences with a pulse.",
     intro:
@@ -177,6 +181,7 @@ export const services: Service[] = [
   },
   {
     slug: "spatial-strategy",
+    seoDescription: "Spatial strategy by ATELIER NOIR in Copenhagen, using research, user journeys and feasibility studies to shape clear briefs before a building takes form.",
     title: "Spatial Strategy",
     short: "Research-led clarity for complex spatial questions.",
     intro:
@@ -231,6 +236,7 @@ export const services: Service[] = [
   },
   {
     slug: "creative-direction",
+    seoDescription: "Creative direction by ATELIER NOIR, connecting architecture, identity, materials and imagery through one coherent design language from concept to opening.",
     title: "Creative Direction",
     short: "A coherent visual and material language across a whole project.",
     intro:

@@ -32,16 +32,48 @@ async function copyLink() {
   }
 }
 
+const { url, absoluteUrl } = useSeo({
+  title: article.title,
+  path: `/journal/${article.slug}`,
+  description: article.seoDescription,
+  type: "article",
+  image: { src: `/og/${article.image}.jpg`, alt: article.imageAlt },
+  breadcrumbs: [
+    { name: "Journal", path: "/journal" },
+    { name: article.category, path: `/journal/category/${article.categorySlug}` },
+  ],
+});
 useSeoMeta({
-  title: `${article.title} — Journal — ATELIER NOIR`,
+  articlePublishedTime: article.date,
+  articleAuthor: [article.author],
+  articleSection: article.category,
+});
+useJsonLd("article", {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": `${url.value}#article`,
+  url: url.value,
+  mainEntityOfPage: url.value,
+  headline: article.title,
   description: article.excerpt,
-  ogType: "article",
+  author: { "@type": "Person", name: article.author, jobTitle: article.role },
+  datePublished: article.date,
+  image: {
+    "@type": "ImageObject",
+    url: absoluteUrl(`/og/${article.image}.jpg`),
+    width: 1200,
+    height: 630,
+    caption: article.imageAlt,
+  },
+  publisher: { "@id": absoluteUrl("/#organization") },
+  articleSection: article.category,
+  inLanguage: "en-DK",
 });
 </script>
 
 <template>
   <div>
-    <PageHero :image="article.image">
+    <PageHero :image="article.image" :alt="article.imageAlt">
       <nav class="crumbs lbl" aria-label="Breadcrumb">
         <NuxtLink to="/">Home</NuxtLink> /
         <NuxtLink to="/journal">Journal</NuxtLink> /

@@ -1,7 +1,8 @@
 <script setup lang="ts">
-useSeoMeta({
-  title: "Terms of Use — ATELIER NOIR",
-  description: "Terms governing the use of the ATELIER NOIR website.",
+useSeo({
+  title: "Terms of Use",
+  path: "/terms",
+  description: "Read the terms of use for ATELIER NOIR, a fictional architecture studio website, including intellectual property, project imagery and demonstration content.",
 });
 
 const sections = [

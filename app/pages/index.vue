@@ -1,8 +1,10 @@
 <script setup lang="ts">
-useSeoMeta({
-  title: "ATELIER NOIR — Architecture & Spatial Design Studio, Copenhagen",
+useSeo({
+  title: "Architecture & Spatial Design Studio, Copenhagen",
+  home: true,
+  path: "/",
   description:
-    "Independent architecture and spatial design studio in Copenhagen, working across residential, hospitality, cultural and interior architecture.",
+    "ATELIER NOIR is an independent architecture and spatial design studio in Copenhagen, creating considered homes, hotels, cultural spaces and interiors.",
 });
 </script>
 

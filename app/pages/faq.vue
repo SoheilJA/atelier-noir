@@ -1,8 +1,18 @@
 <script setup lang="ts">
-useSeoMeta({
-  title: "FAQ — ATELIER NOIR",
+useSeo({
+  title: "FAQ",
+  path: "/faq",
   description:
-    "Answers on projects, process, fees and collaboration with ATELIER NOIR, an architecture studio in Copenhagen.",
+    "Find answers about projects, fees, design stages and collaboration with ATELIER NOIR, a Copenhagen architecture studio working in Denmark and internationally.",
+});
+useJsonLd("faq", {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqGroups.flatMap((group) => group.items).map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: { "@type": "Answer", text: item.answer },
+  })),
 });
 </script>
 

@@ -65,10 +65,11 @@ const featured = projects.filter((p) =>
   ["obsidian-house", "quiet-hotel", "monolith-gallery"].includes(p.slug),
 );
 
-useSeoMeta({
-  title: "Studio — ATELIER NOIR",
+useSeo({
+  title: "Studio",
+  path: "/studio",
   description:
-    "A Copenhagen architecture studio founded in 2013, shaped by curiosity, precision and perspective.",
+    "Discover ATELIER NOIR, a Copenhagen architecture studio founded in 2013, and the people, material principles and considered process that shape our work.",
 });
 </script>
 

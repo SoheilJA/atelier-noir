@@ -36,10 +36,11 @@ const clients = [
   },
 ];
 
-useSeoMeta({
-  title: "Expertise — ATELIER NOIR",
+useSeo({
+  title: "Expertise",
+  path: "/services",
   description:
-    "Architecture, interior architecture, hospitality design, spatial strategy and creative direction from a Copenhagen studio.",
+    "Explore architecture, interiors, hospitality design, spatial strategy and creative direction at ATELIER NOIR, a considered design practice in Copenhagen.",
 });
 </script>
 

@@ -2,6 +2,9 @@
 const jobs = [
   {
     title: "Senior Architect",
+    slug: "senior-architect",
+    datePosted: "2026-12-07",
+    employmentType: "FULL_TIME",
     location: "Copenhagen",
     type: "Full-time — from Q1 2027",
     description:
@@ -15,6 +18,9 @@ const jobs = [
   },
   {
     title: "Interior Architect",
+    slug: "interior-architect",
+    datePosted: "2026-12-07",
+    employmentType: "FULL_TIME",
     location: "Copenhagen",
     type: "Full-time",
     description:
@@ -28,6 +34,9 @@ const jobs = [
   },
   {
     title: "Architectural Intern",
+    slug: "architectural-intern",
+    datePosted: "2026-12-07",
+    employmentType: "INTERN",
     location: "Copenhagen",
     type: "6 months — paid",
     description:
@@ -47,10 +56,35 @@ const perks = [
   "No unpaid overtime. Ever.",
 ];
 
-useSeoMeta({
-  title: "Careers — ATELIER NOIR",
+const { url, absoluteUrl } = useSeo({
+  title: "Careers",
+  path: "/careers",
   description:
-    "Open positions at ATELIER NOIR, an architecture studio in Copenhagen that hires slowly and keeps people for years.",
+    "Explore architecture and interior design careers at ATELIER NOIR in Copenhagen, with open positions, paid internships and a studio culture built on care.",
+});
+useJsonLd("careers", {
+  "@context": "https://schema.org",
+  "@graph": jobs.map((job) => ({
+    "@type": "JobPosting",
+    "@id": `${url.value}#${job.slug}`,
+    url: `${url.value}#${job.slug}`,
+    title: job.title,
+    description: job.description,
+    qualifications: job.requirements.join("; "),
+    datePosted: job.datePosted,
+    employmentType: job.employmentType,
+    hiringOrganization: { "@id": absoluteUrl("/#organization") },
+    jobLocation: {
+      "@type": "Place",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: site.street,
+        addressLocality: job.location,
+        postalCode: "1432",
+        addressCountry: "DK",
+      },
+    },
+  })),
 });
 </script>
 
@@ -108,15 +142,16 @@ useSeoMeta({
           >Join the <em>practice.</em></SectionHead
         >
         <div class="jobs">
-          <details v-for="(j, i) in jobs" :key="j.title" :open="i === 0">
+          <details v-for="(j, i) in jobs" :id="j.slug" :key="j.title" :open="i === 0">
             <summary>
-              <span class="lbl"
-                ><b>0{{ i + 1 }}</b></span
-              >
-              <span class="dsp name">{{ j.title }}</span>
-              <span class="lbl">{{ j.location }} — {{ j.type }}</span>
+              <h3 class="job-heading">
+                <span class="lbl"><b>0{{ i + 1 }}</b></span>
+                <span class="dsp name">{{ j.title }}</span>
+                <span class="lbl">{{ j.location }} — {{ j.type }}</span>
+              </h3>
             </summary>
             <div class="detail">
+              <p class="lbl">Posted <time :datetime="j.datePosted">{{ formatDate(j.datePosted) }}</time></p>
               <p class="body-txt">{{ j.description }}</p>
               <ul>
                 <li v-for="r in j.requirements" :key="r">{{ r }}</li>
@@ -177,13 +212,17 @@ details {
   border-bottom: 1px solid var(--line);
 }
 summary {
+  padding-block: 1.5rem;
+  list-style: none;
+  cursor: pointer;
+}
+.job-heading {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.6rem 1.4rem;
-  padding-block: 1.5rem;
-  list-style: none;
-  cursor: pointer;
+  font-size: inherit;
+  font-weight: inherit;
 }
 summary::-webkit-details-marker {
   display: none;

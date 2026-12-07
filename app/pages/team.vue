@@ -1,8 +1,9 @@
 <script setup lang="ts">
-useSeoMeta({
-  title: "Team — ATELIER NOIR",
+useSeo({
+  title: "Team",
+  path: "/team",
   description:
-    "The architects, interior architects and researchers behind ATELIER NOIR in Copenhagen.",
+    "Meet the architects, interior designers and researchers at ATELIER NOIR in Copenhagen, united by a careful approach to materials, light and everyday life.",
 });
 </script>
 

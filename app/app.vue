@@ -1,4 +1,6 @@
 <script setup lang="ts">
+useSiteSchema();
+
 // قبل از رندر اجرا می‌شود: فقط در اولین بازدید هر نشست پریلودر را فعال می‌کند
 useHead({
   script: [

@@ -8,7 +8,7 @@ defineProps<{ items: ArticleSummary[] }>();
       <div class="ph">
         <AppImage
           :name="a.image"
-          alt=""
+          :alt="a.imageAlt"
           sizes="(max-width: 560px) 100vw, (max-width: 820px) 80vw, 45vw"
         />
       </div>

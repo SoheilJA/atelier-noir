@@ -32,9 +32,26 @@ const specs = [
   ["Team", project.team],
 ];
 
-useSeoMeta({
-  title: `${project.title} — ATELIER NOIR`,
+const { url, absoluteUrl } = useSeo({
+  title: project.title,
+  path: `/projects/${project.slug}`,
+  description: project.seoDescription,
+  image: { src: `/og/${project.image}.jpg`, alt: `${project.title}, ${project.location}` },
+  breadcrumbs: [{ name: "Work", path: "/projects" }],
+});
+useJsonLd("project", {
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "@id": `${url.value}#project`,
+  url: url.value,
+  name: project.title,
   description: project.brief,
+  image: absoluteUrl(`/og/${project.image}.jpg`),
+  creator: { "@id": absoluteUrl("/#organization") },
+  spatialCoverage: { "@type": "Place", name: project.location },
+  genre: project.category,
+  temporalCoverage: String(project.year),
+  inLanguage: "en-DK",
 });
 </script>
 

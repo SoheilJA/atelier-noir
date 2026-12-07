@@ -12,9 +12,11 @@ if (!category) {
 
 const items = articles.filter((a) => a.categorySlug === category.slug);
 
-useSeoMeta({
-  title: `${category.title} — Journal — ATELIER NOIR`,
-  description: category.description,
+useSeo({
+  title: `${category.title} Journal`,
+  path: `/journal/category/${category.slug}`,
+  description: category.seoDescription,
+  breadcrumbs: [{ name: "Journal", path: "/journal" }],
 });
 </script>
 

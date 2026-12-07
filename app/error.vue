@@ -4,10 +4,12 @@ import type { NuxtError } from "#app";
 const props = defineProps<{ error: NuxtError }>();
 const notFound = computed(() => props.error.status === 404);
 
-useSeoMeta({
+useSiteSchema();
+useSeo({
   title: () =>
-    `${notFound.value ? "Page not found" : "Something went wrong"} — ATELIER NOIR`,
-  robots: "noindex",
+    notFound.value ? "Page not found" : "Something went wrong",
+  description: "This page is unavailable. Explore the architecture, interiors, journal and studio of ATELIER NOIR in Copenhagen, or return home to find your next destination.",
+  noindex: true,
 });
 </script>
 

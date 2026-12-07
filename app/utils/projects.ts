@@ -16,6 +16,7 @@ export interface Project extends ProjectSummary {
   duration: string;
   team: string;
   brief: string;
+  seoDescription: string;
   concept: string;
   paragraphs: string[];
   materials: { name: string; color: string }[];
@@ -26,6 +27,7 @@ export interface Project extends ProjectSummary {
 export const projects: Project[] = [
   {
     slug: "obsidian-house",
+    seoDescription: "Explore The Obsidian House in Copenhagen, a private residence by ATELIER NOIR shaped by shadow, concrete, blackened steel and carefully framed daylight.",
     title: "The Obsidian House",
     category: "Residential Architecture",
     location: "Copenhagen, Denmark",
@@ -86,6 +88,7 @@ export const projects: Project[] = [
   },
   {
     slug: "casa-solenne",
+    seoDescription: "Discover Casa Solenne in Mallorca, a residence by ATELIER NOIR built with local limestone, shaded courtyards and a quiet connection to the island landscape.",
     title: "Casa Solenne",
     category: "Private Residence",
     location: "Mallorca, Spain",
@@ -146,6 +149,7 @@ export const projects: Project[] = [
   },
   {
     slug: "quiet-hotel",
+    seoDescription: "Explore The Quiet Hotel in Kyoto, an eighteen-room retreat by ATELIER NOIR shaped by cedar, plaster, washi paper and a measured approach to hospitality.",
     title: "The Quiet Hotel",
     category: "Hospitality",
     location: "Kyoto, Japan",
@@ -203,6 +207,7 @@ export const projects: Project[] = [
   },
   {
     slug: "monolith-gallery",
+    seoDescription: "Discover Monolith Gallery in Berlin, a cultural project by ATELIER NOIR where sculptural concrete, indirect daylight and a quiet sequence of rooms meet.",
     title: "Monolith Gallery",
     category: "Cultural Architecture",
     location: "Berlin, Germany",
@@ -260,6 +265,7 @@ export const projects: Project[] = [
   },
   {
     slug: "residence-08",
+    seoDescription: "Explore Residence 08 in London, a Georgian townhouse by ATELIER NOIR where fumed oak, heritage plaster and precise detailing connect two centuries of life.",
     title: "Residence 08",
     category: "Interior Architecture",
     location: "London, United Kingdom",
@@ -320,6 +326,7 @@ export const projects: Project[] = [
   },
   {
     slug: "coastal-retreat",
+    seoDescription: "Discover The Coastal Retreat near Lisbon, a family home by ATELIER NOIR designed with lime-washed masonry, cork and timber to weather the Atlantic coast.",
     title: "The Coastal Retreat",
     category: "Residential Architecture",
     location: "Lisbon, Portugal",
